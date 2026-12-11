@@ -1487,13 +1487,13 @@ header ul a:hover {
 
   .blackhole_vid {
     top: 58px;
-    width: 120%;
+    width: 148%;
   }
 
   .main {
     flex-direction: column;
     align-items: flex-start;
-    padding: 175px 6% 24px;
+    padding: 185px 6% 24px;
     min-height: auto;
     gap: 14px;
     text-align: left;
