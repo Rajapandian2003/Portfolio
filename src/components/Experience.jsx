@@ -1,4 +1,4 @@
-import { Briefcase, Award, MapPin, Calendar } from 'lucide-react';
+import { Award, MapPin, Calendar } from 'lucide-react';
 import { EXPERIENCES, CERTIFICATIONS } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
 
@@ -45,9 +45,7 @@ export default function Experience() {
 
   return (
     <section className="experience_section" id="experience">
-      <h1 className="section_title">
-        <Briefcase size={32} className="title_icon" /> Experience &amp; Certifications
-      </h1>
+      <h1 className="section_title">Experience &amp; Certifications 💼</h1>
 
       <div className="exp_timeline">
         {EXPERIENCES.map((exp) => (

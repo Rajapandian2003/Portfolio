@@ -684,7 +684,7 @@ header ul a:hover {
   position: relative;
   width: 85%;
   max-width: 1200px;
-  margin: 0 auto 110px;
+  margin: 0 auto 64px;
 }
 
 .filter_tabs {
@@ -886,16 +886,20 @@ header ul a:hover {
   position: relative;
   width: 85%;
   max-width: 1240px;
-  margin: 0 auto 100px;
+  margin: 0 auto 90px;
+}
+
+.skill_section .section_title {
+  margin-bottom: 20px;
 }
 
 .skill_box {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   align-items: center;
-  gap: 48px;
+  gap: 36px;
   width: 100%;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .skill_visual {
@@ -1483,13 +1487,13 @@ header ul a:hover {
 
   .blackhole_vid {
     top: 58px;
-    width: 145%;
+    width: 120%;
   }
 
   .main {
     flex-direction: column;
     align-items: flex-start;
-    padding: 94px 6% 24px;
+    padding: 175px 6% 24px;
     min-height: auto;
     gap: 14px;
     text-align: left;
