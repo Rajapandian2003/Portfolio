@@ -503,6 +503,11 @@ header ul a:hover {
   justify-content: space-between;
 }
 
+.card-tech img {
+  mix-blend-mode: lighten;
+  border-radius: 16px;
+}
+
 .card-education {
   grid-column: span 2;
 }
@@ -893,6 +898,7 @@ header ul a:hover {
   align-items: center;
   gap: 48px;
   width: 100%;
+  margin-bottom: 36px;
 }
 
 .skill_visual {
@@ -961,7 +967,6 @@ header ul a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
   animation: roleFadeIn 0.3s ease-out;
 }
 
@@ -974,31 +979,116 @@ header ul a:hover {
   color: #e2e6ff;
 }
 
-.skill_box_logos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+.skills_dynamic_showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
   width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.marquee_viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.marquee_track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marqueeLeft 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee_track.is-reverse {
+  animation: marqueeRight 30s linear infinite;
+}
+
+.marquee_viewport:hover .marquee_track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .mini_logo_card {
+  flex: 0 0 auto;
+  width: 126px;
+  height: 98px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 12px 8px;
-  border-radius: 14px;
-  border: 1px solid rgba(102, 0, 197, 0.55);
-  background-color: rgba(12, 6, 36, 0.65);
-  box-shadow: 0 0 14px rgba(126, 66, 167, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(114, 127, 222, 0.4);
+  background: linear-gradient(155deg, rgba(22, 11, 56, 0.8), rgba(9, 5, 28, 0.9));
+  box-shadow: 0 0 14px rgba(126, 66, 167, 0.24);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.mini_logo_card.is-dimmed {
+  opacity: 0.58;
+}
+
+.mini_logo_card.is-match {
+  border-color: rgba(114, 161, 222, 0.8);
+  box-shadow: 0 0 18px rgba(114, 127, 222, 0.45);
+}
+
+.mini_logo_card.is-selected {
+  border-color: #7ee787;
+  box-shadow: 0 0 22px rgba(126, 231, 135, 0.42);
 }
 
 .mini_logo_card:hover {
-  transform: translateY(-4px) scale(1.04);
-  border-color: #72a1de;
-  box-shadow: 0 0 26px rgba(114, 127, 222, 0.55);
+  opacity: 1;
+  transform: translateY(-5px) scale(1.06);
+  border-color: #9bb1ff;
+  box-shadow: 0 0 28px rgba(114, 127, 222, 0.65);
+}
+
+.mini_logo_media {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .mini_logo_card img {
@@ -1013,10 +1103,40 @@ header ul a:hover {
 }
 
 .mini_logo_card span {
-  font-size: 11.5px;
-  color: #d6deff;
+  font-size: 12px;
+  color: #e4e9ff;
   text-align: center;
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.skill_spotlight_bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(114, 161, 222, 0.4);
+  background-color: rgba(14, 8, 40, 0.78);
+  box-shadow: 0 0 18px rgba(102, 0, 197, 0.25);
+  font-size: 13.5px;
+  animation: roleFadeIn 0.28s ease-out;
+}
+
+.spotlight_name {
+  color: #72a1de;
+  font-weight: 600;
+}
+
+.spotlight_sep {
+  color: #7e42a7;
+}
+
+.spotlight_detail {
+  color: #dce2f7;
 }
 
 /* SKILL END */
@@ -1214,7 +1334,8 @@ header ul a:hover {
   .reveal,
   .hero_enter,
   .role_fade,
-  .scroll_down a {
+  .scroll_down a,
+  .marquee_track {
     opacity: 1;
     transform: none;
     transition: none;
@@ -1325,7 +1446,12 @@ header ul a:hover {
     grid-row: span 1;
   }
 
-  .card-education {
+  .card-tech img {
+  mix-blend-mode: lighten;
+  border-radius: 16px;
+}
+
+.card-education {
     grid-column: span 2;
   }
 
@@ -1384,7 +1510,12 @@ header ul a:hover {
     grid-template-columns: 1fr;
   }
 
-  .card-education {
+  .card-tech img {
+  mix-blend-mode: lighten;
+  border-radius: 16px;
+}
+
+.card-education {
     grid-column: span 1;
   }
 
@@ -1397,8 +1528,9 @@ header ul a:hover {
     gap: 20px;
   }
 
-  .skill_box_logos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .mini_logo_card {
+    width: 110px;
+    height: 88px;
   }
 
   .contact_section {

@@ -35,11 +35,11 @@ export const ABOUT_CARDS = [
   },
   {
     id: 'tech-stack',
-    title: 'Cloud & CI/CD Stack',
+    title: 'Cloud & DevOps Stack',
     description:
       'Hands-on with AWS (EC2, S3, IAM, VPC, ECR, Lambda, EventBridge, CloudWatch, Lightsail, Amplify), Jenkins, GitHub Actions, Docker & Kubernetes.',
-    image: '/assets/images/grid2.webp',
-    alt: 'Cloud and DevOps tech stack visual',
+    image: '/assets/images/devops-stack.webp',
+    alt: 'Cloud and DevOps tools medallion stack',
     variant: 'tech',
   },
   {

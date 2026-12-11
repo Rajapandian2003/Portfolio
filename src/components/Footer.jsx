@@ -1,4 +1,3 @@
-import { NAV_LINKS } from '../data/portfolioData';
 import SocialIcons from './SocialIcons';
 
 export default function Footer() {
@@ -11,14 +10,6 @@ export default function Footer() {
           </h3>
           <p>DevOps Engineer • AWS Certified Cloud Practitioner</p>
         </div>
-
-        <nav className="footer_links" aria-label="Footer Navigation">
-          {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
 
         <SocialIcons className="box_icons footer_socials" />
       </div>
